@@ -1,0 +1,8 @@
+{
+  "name": "dev-workflow",
+  "displayName": "Dev Workflow",
+  "version": "0.1.0",
+  "author": "venim",
+  "description": "Opinionated engineering workflow bundle: Jujutsu (jj) version control, uv/uvx Python execution with strong typing, and skill-reach validation.",
+  "repository": "https://github.com/venim/agent-plugins"
+}
