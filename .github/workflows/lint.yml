@@ -1,0 +1,25 @@
+name: Lint Skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skill-reach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v10
+      - name: Lint and check overlap for all plugin skills
+        run: |
+          for dir in plugins/*/skills; do
+            if [ -d "$dir" ]; then
+              echo "=== Validating $dir ==="
+              uvx --from git+https://github.com/google/skill-reach reach lint "$dir"
+              uvx --from git+https://github.com/google/skill-reach reach overlap "$dir"
+            fi
+          done

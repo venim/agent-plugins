@@ -1,0 +1,6 @@
+.reach/eval*.json
+.reach/*.jsonl
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
