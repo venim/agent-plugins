@@ -165,7 +165,7 @@ uv run --directory .workspaces\fast-sync python -m unittest discover -s tests -v
 
 ## 4. CI & Remote Linux Host Conventions
 
-- **GitHub Actions**: Use `astral-sh/setup-uv@v10` (Node 24 runtime; avoid deprecated `v5`).
+- **GitHub Actions**: Use `astral-sh/setup-uv` pinned to a full commit SHA (or exact semver tag — `setup-uv` does not publish floating major tags like `@v10`); look up the latest release rather than hardcoding a stale version.
 - **Remote Linux / VPS install**: Install `uv` system-wide so both root and non-root users can invoke it:
   ```bash
   curl -LsSf https://astral.sh/uv/install.sh | sudo env UV_INSTALL_DIR=/usr/local/bin sh
